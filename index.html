@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aura Nord Beauty — Karina Vaitekunas · Norheimsund</title>
+<meta name="description" content="Aura Nord Beauty — premium negledesign av Karina Vaitekunas i Norheimsund." />
+<link rel="icon" type="image/jpeg" href="https://i.ibb.co/5Xhk6GKW/612170690-17957141436047918-3940931331109451431-n.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  /* ================= TOKENS — PREMIUM MONO + GOLD ================= */
+  :root{
+    --bg:           #F4F1EC;       /* paper */
+    --bg-2:         #ECE7DF;       /* warm fog */
+    --paper:        #FBF9F5;
+    --ink:          #15140F;       /* near black, warm */
+    --ink-2:        #2A2823;
+    --muted:        #6F6A60;       /* premium gray */
+    --line:         rgba(21,20,15,0.10);
+    --line-2:       rgba(21,20,15,0.18);
+    --gold:         #B89B6E;       /* champagne gold */
+    --gold-2:       #9B7F4E;
+    --shadow-lg:    0 40px 80px -40px rgba(21,20,15,.45);
+    --shadow-md:    0 20px 40px -24px rgba(21,20,15,.30);
+    --ease:         cubic-bezier(.22,.7,.2,1);
+    --maxw:         1280px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden}
+  body{
+    font-family:'Manrope', system-ui, sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    font-weight:300;
+    line-height:1.6;
+    letter-spacing:.005em;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  ::selection{background:var(--ink);color:var(--bg)}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px}
+  @media(max-width:640px){.wrap{padding:0 22px}}
+
+  h1,h2,h3{font-family:'Playfair Display',serif;font-weight:400;letter-spacing:-0.015em;color:var(--ink);line-height:1.05}
+  .eyebrow{
+    font-family:'Manrope',sans-serif;
+    font-size:11px;font-weight:500;letter-spacing:.34em;
+    text-transform:uppercase;color:var(--gold-2);
+    display:inline-flex;align-items:center;gap:14px;
+  }
+  .eyebrow::before{content:"";width:36px;height:1px;background:var(--gold)}
+
+  /* ================= ANIMATED BG ================= */
+  .bg-fx{
+    position:fixed;inset:0;z-index:-2;pointer-events:none;
+    background:
+      radial-gradient(60% 50% at 80% 0%, rgba(184,155,110,.16), transparent 60%),
+      radial-gradient(50% 40% at 0% 100%, rgba(155,127,78,.10), transparent 60%),
+      var(--bg);
+  }
+  .bg-grain{
+    position:fixed;inset:-50%;z-index:-1;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 0.06 0 0 0 0 0.05 0 0 0 0 0.04 0 0 0 0.45 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    background-size:240px;
+    animation:grainShift 8s steps(8) infinite;
+  }
+  @keyframes grainShift{
+    0%{transform:translate(0,0)}
+    25%{transform:translate(-6%,4%)}
+    50%{transform:translate(4%,-6%)}
+    75%{transform:translate(-3%,-3%)}
+    100%{transform:translate(0,0)}
+  }
+  .bg-orbs{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+  .bg-orbs span{
+    position:absolute;border-radius:50%;
+    filter:blur(60px);opacity:.45;
+    will-change:transform;
+  }
+  .bg-orbs .o1{width:520px;height:520px;background:rgba(184,155,110,.35);top:-180px;right:-120px;animation:floatA 18s ease-in-out infinite}
+  .bg-orbs .o2{width:420px;height:420px;background:rgba(111,106,96,.25);bottom:-160px;left:-140px;animation:floatB 22s ease-in-out infinite}
+  .bg-orbs .o3{width:300px;height:300px;background:rgba(184,155,110,.18);top:40%;left:50%;animation:floatC 26s ease-in-out infinite}
+  @keyframes floatA{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-40px,40px) scale(1.08)}}
+  @keyframes floatB{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(60px,-30px) scale(1.05)}}
+  @keyframes floatC{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-46%,-54%) scale(1.12)}}
+
+  /* ================= NAV ================= */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:60;
+    padding:22px 0;
+    transition:padding .5s var(--ease), background .5s var(--ease), box-shadow .5s var(--ease), backdrop-filter .5s var(--ease);
+  }
+  .nav.scrolled{
+    padding:14px 0;
+    background:rgba(244,241,236,0.72);
+    backdrop-filter:blur(18px) saturate(1.1);
+    -webkit-backdrop-filter:blur(18px) saturate(1.1);
+    box-shadow:0 1px 0 var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .brand{display:flex;align-items:center;gap:20px;transition:transform .5s var(--ease)}
+  .brand:hover{transform:translateY(-1px)}
+  .brand-logo-wrap{
+    position:relative;
+    width:78px;height:78px;
+    transition:width .5s var(--ease), height .5s var(--ease);
+    flex-shrink:0;
+  }
+  .nav.scrolled .brand-logo-wrap{width:60px;height:60px}
+  .brand-logo-wrap::before{
+    content:"";position:absolute;inset:-4px;
+    border:1px solid var(--gold);border-radius:14px;
+    transform:rotate(-3deg);
+    transition:transform .6s var(--ease), border-color .4s;
+    pointer-events:none;
+  }
+  .brand:hover .brand-logo-wrap::before{transform:rotate(3deg)}
+  .brand-logo{
+    width:100%;height:100%;border-radius:10px;
+    object-fit:cover;
+    border:1px solid var(--line-2);
+    box-shadow:0 14px 30px -12px rgba(21,20,15,.4);
+    background:var(--paper);
+    transition:box-shadow .5s var(--ease);
+  }
+  footer .brand-logo-wrap::before{border-color:rgba(184,155,110,.55)}
+  footer .brand-logo{box-shadow:0 14px 30px -12px rgba(0,0,0,.6)}
+  .brand-text{display:flex;flex-direction:column;line-height:1}
+  .brand-text .b1{font-family:'Playfair Display',serif;font-size:24px;letter-spacing:.04em;font-weight:500}
+  .brand-text .b2{font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:var(--gold-2);margin-top:6px;font-weight:500}
+
+  .nav-links{display:flex;gap:38px}
+  .nav-links a{
+    font-size:13px;letter-spacing:.06em;color:var(--ink-2);
+    position:relative;padding:6px 0;transition:color .35s;
+  }
+  .nav-links a::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+    background:var(--gold);transform:scaleX(0);transform-origin:right center;
+    transition:transform .5s var(--ease);
+  }
+  .nav-links a:hover{color:var(--ink)}
+  .nav-links a:hover::after{transform:scaleX(1);transform-origin:left center}
+  @media(max-width:880px){.nav-links{display:none}}
+
+  /* ================= BUTTONS ================= */
+  .btn{
+    --pad-y:18px;--pad-x:34px;
+    display:inline-flex;align-items:center;justify-content:center;gap:12px;
+    padding:var(--pad-y) var(--pad-x);
+    border-radius:999px;
+    font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;
+    transition:transform .5s var(--ease), color .4s, background .4s, box-shadow .5s;
+    position:relative;overflow:hidden;isolation:isolate;
+    will-change:transform;
+  }
+  .btn .label{position:relative;z-index:2;transition:transform .5s var(--ease)}
+  .btn .arrow{position:relative;z-index:2;transition:transform .5s var(--ease)}
+  /* sliding gold fill */
+  .btn::before{
+    content:"";position:absolute;inset:0;border-radius:999px;
+    background:linear-gradient(135deg,var(--gold),var(--gold-2));
+    transform:translateY(101%);transition:transform .55s var(--ease);
+    z-index:1;
+  }
+  .btn:hover::before{transform:translateY(0)}
+  .btn:hover .arrow{transform:translateX(6px)}
+  .btn:active{transform:scale(.97)}
+
+  .btn-primary{background:var(--ink);color:var(--bg)}
+  .btn-primary:hover{color:#fff;box-shadow:0 18px 40px -18px rgba(184,155,110,.65)}
+  .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--ink-2)}
+  .btn-ghost:hover{color:#fff;border-color:transparent}
+  .btn-gold{background:var(--gold);color:#fff}
+  .btn-gold::before{background:var(--ink)}
+  .btn-gold:hover{color:#fff}
+
+  /* ================= HERO ================= */
+  .hero{
+    position:relative;min-height:100vh;
+    display:flex;align-items:center;
+    padding:160px 0 100px;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns: 1.1fr .9fr;gap:80px;
+    align-items:center;position:relative;z-index:1;
+  }
+  .hero h1{
+    font-size: clamp(46px, 7.4vw, 108px);
+    margin:28px 0 32px;
+    letter-spacing:-0.02em;
+  }
+  .hero h1 em{font-style:italic;color:var(--gold-2);font-weight:400}
+  .hero h1 .word{display:inline-block;overflow:hidden;vertical-align:bottom}
+  .hero h1 .word > span{display:inline-block;transform:translateY(110%);animation:rise 1.1s var(--ease) forwards}
+  .hero h1 .w2 > span{animation-delay:.12s}
+  .hero h1 .w3 > span{animation-delay:.24s}
+  .hero h1 .w4 > span{animation-delay:.36s}
+  @keyframes rise{to{transform:translateY(0)}}
+
+  .hero p.lede{
+    font-family:'Cormorant Garamond',serif;
+    font-size: clamp(19px, 1.55vw, 23px);
+    color:var(--muted);max-width:540px;margin-bottom:46px;font-weight:400;line-height:1.5;
+    opacity:0;animation:fadeUp .9s var(--ease) .55s forwards;
+  }
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:fadeUp .9s var(--ease) .7s forwards}
+
+  .hero-meta{
+    margin-top:72px;display:flex;gap:56px;flex-wrap:wrap;
+    padding-top:32px;border-top:1px solid var(--line);
+    opacity:0;animation:fadeUp .9s var(--ease) .85s forwards;
+  }
+  .hero-meta div{display:flex;flex-direction:column;gap:6px}
+  .hero-meta .k{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-2);font-weight:500}
+  .hero-meta .v{font-family:'Playfair Display',serif;font-size:18px}
+
+  .hero-visual{
+    position:relative;aspect-ratio: 4/5;
+    border-radius:3px;overflow:hidden;
+    box-shadow:var(--shadow-lg);
+    transform:scale(.96);opacity:0;
+    animation:visualIn 1.2s var(--ease) .35s forwards;
+  }
+  @keyframes visualIn{to{transform:scale(1);opacity:1}}
+  .hero-visual img{width:100%;height:100%;object-fit:cover;will-change:transform}
+  .hero-visual::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg, transparent 55%, rgba(21,20,15,.35));
+  }
+  .hero-frame{
+    position:absolute;inset:18px;border:1px solid rgba(255,255,255,.35);
+    pointer-events:none;z-index:2;
+  }
+  .hero-badge{
+    position:absolute;left:-22px;bottom:34px;z-index:3;
+    background:var(--paper);border:1px solid var(--line-2);
+    padding:14px 22px;border-radius:999px;
+    display:flex;align-items:center;gap:10px;
+    font-size:12px;letter-spacing:.08em;
+    box-shadow:var(--shadow-md);
+  }
+  .hero-badge .dot{width:8px;height:8px;border-radius:50%;background:#7CA988;box-shadow:0 0 0 0 rgba(124,169,136,.55);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(124,169,136,.55)}70%{box-shadow:0 0 0 12px rgba(124,169,136,0)}100%{box-shadow:0 0 0 0 rgba(124,169,136,0)}}
+
+  .hero-marquee{
+    position:absolute;left:0;right:0;bottom:30px;z-index:0;
+    display:flex;gap:60px;
+    font-family:'Playfair Display',serif;font-style:italic;
+    font-size:clamp(64px,10vw,140px);
+    color:rgba(21,20,15,.05);
+    white-space:nowrap;pointer-events:none;
+    animation:marquee 38s linear infinite;
+  }
+  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  @media(max-width:900px){
+    .hero{padding:130px 0 70px}
+    .hero-grid{grid-template-columns:1fr;gap:48px}
+    .hero-visual{order:-1;aspect-ratio:4/4.5;max-width:520px;margin:0 auto;width:100%}
+    .hero-meta{gap:32px;margin-top:50px}
+    .hero-marquee{display:none}
+  }
+
+  /* ================= SECTIONS ================= */
+  section{padding:140px 0;position:relative}
+  .section-head{display:flex;flex-direction:column;gap:20px;margin-bottom:70px;max-width:720px}
+  .section-head h2{font-size:clamp(36px,5vw,68px)}
+  .section-head h2 em{font-style:italic;color:var(--gold-2)}
+
+  .decor-num{
+    position:absolute;font-family:'Playfair Display',serif;font-style:italic;
+    font-size:240px;color:rgba(21,20,15,.05);pointer-events:none;
+    top:80px;right:0;line-height:1;letter-spacing:-.04em;
+    will-change:transform;
+  }
+  @media(max-width:760px){.decor-num{font-size:120px;top:40px}}
+
+  /* ================= ABOUT ================= */
+  .about{background:linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%)}
+  .about-grid{display:grid;grid-template-columns: .92fr 1.08fr;gap:90px;align-items:center}
+  .about-img{
+    position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:3px;
+    box-shadow:var(--shadow-lg);
+    will-change:transform;
+  }
+  .about-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+  .about-img:hover img{transform:scale(1.04)}
+  .about-img::before{
+    content:"";position:absolute;inset:16px;border:1px solid rgba(255,255,255,.4);pointer-events:none;z-index:2;
+  }
+  .about-stamp{
+    position:absolute;left:-30px;top:30px;z-index:3;
+    width:120px;height:120px;border-radius:50%;
+    background:var(--ink);color:var(--bg);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Playfair Display',serif;font-style:italic;font-size:14px;
+    letter-spacing:.04em;text-align:center;line-height:1.2;
+    box-shadow:var(--shadow-md);
+    animation:rotate 22s linear infinite;
+  }
+  .about-stamp svg{position:absolute;inset:0;width:100%;height:100%}
+  .about-stamp .center{font-family:'Manrope',sans-serif;font-style:normal;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+  @keyframes rotate{to{transform:rotate(360deg)}}
+
+  .about-text p{
+    font-family:'Cormorant Garamond',serif;font-size:21px;color:var(--muted);
+    margin-bottom:20px;font-weight:400;line-height:1.55;
+  }
+  .about-text p:first-of-type::first-letter{
+    font-family:'Playfair Display',serif;font-size:72px;float:left;line-height:.85;
+    margin:8px 16px 0 0;color:var(--gold-2);font-style:italic;
+  }
+  .signature{margin-top:42px;display:flex;align-items:center;gap:20px}
+  .signature .line{width:56px;height:1px;background:var(--gold)}
+  .signature .name{font-family:'Playfair Display',serif;font-style:italic;font-size:28px;letter-spacing:.01em}
+  .signature .role{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-2);margin-top:4px}
+
+  @media(max-width:900px){
+    .about-grid{grid-template-columns:1fr;gap:50px}
+    .about-img{max-width:480px;margin:0 auto}
+    .about-stamp{width:96px;height:96px;font-size:12px;left:-12px}
+  }
+
+  /* ================= SERVICES ================= */
+  .services{background:var(--bg)}
+  .svc-tabs{display:flex;gap:0;margin-bottom:48px;border-bottom:1px solid var(--line);flex-wrap:wrap;position:relative;z-index:1}
+  .svc-tab{
+    padding:18px 28px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--muted);position:relative;transition:color .35s;font-weight:500;
+  }
+  .svc-tab::after{
+    content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink);
+    transform:scaleX(0);transform-origin:center;transition:transform .55s var(--ease);
+  }
+  .svc-tab.active{color:var(--ink)}
+  .svc-tab.active::after{transform:scaleX(1)}
+
+  .svc-panel{display:none}
+  .svc-panel.active{display:block;animation:fadeIn .6s var(--ease)}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  .svc-row{
+    display:grid;grid-template-columns: 1.4fr auto auto;gap:28px;align-items:baseline;
+    padding:28px 0;border-bottom:1px solid var(--line);
+    transition:padding .45s var(--ease), background .45s var(--ease);
+    position:relative;
+  }
+  .svc-row::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+    background:var(--gold);transform:scaleY(0);transform-origin:top;
+    transition:transform .5s var(--ease);
+  }
+  .svc-row:hover{padding-left:22px}
+  .svc-row:hover::before{transform:scaleY(1)}
+  .svc-row .name{font-family:'Playfair Display',serif;font-size:clamp(20px,2.4vw,26px);font-weight:400;color:var(--ink)}
+  .svc-row .dots{flex:1;border-bottom:1px dashed var(--line-2);align-self:end;margin:0 6px 10px}
+  .svc-row .price{
+    font-family:'Playfair Display',serif;font-size:clamp(20px,2.2vw,24px);
+    color:var(--gold-2);white-space:nowrap;font-style:italic;
+    transition:transform .45s var(--ease);
+  }
+  .svc-row:hover .price{transform:translateX(-6px)}
+  .svc-note{margin-top:6px;font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--muted)}
+
+  .included{
+    margin-top:60px;padding:42px 46px;
+    background:var(--paper);
+    border:1px solid var(--line);border-radius:3px;
+    display:grid;grid-template-columns:auto 1fr;gap:42px;align-items:center;
+    box-shadow:var(--shadow-md);
+  }
+  .included h3{font-family:'Playfair Display',serif;font-style:italic;font-size:26px;letter-spacing:.02em}
+  .included ul{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 32px;list-style:none}
+  .included li{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--ink-2)}
+  .included li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0}
+
+  @media(max-width:760px){
+    .included{grid-template-columns:1fr;padding:30px;gap:24px}
+    .included ul{grid-template-columns:1fr}
+    .svc-row{grid-template-columns:1fr auto;gap:8px 16px}
+    .svc-row .dots{display:none}
+  }
+
+  /* ================= CONTACT ================= */
+  .contact{background:linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 100%)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:stretch}
+  .contact-cards{display:grid;gap:18px;align-content:start}
+  .contact-card{
+    display:flex;align-items:center;gap:24px;
+    padding:28px 30px;background:var(--paper);
+    border:1px solid var(--line);border-radius:3px;
+    transition:all .55s var(--ease);
+    position:relative;overflow:hidden;
+  }
+  .contact-card::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(135deg, transparent 40%, rgba(184,155,110,.08));
+    opacity:0;transition:opacity .55s var(--ease);
+  }
+  .contact-card:hover{
+    transform:translateY(-4px);
+    border-color:var(--gold);
+    box-shadow:0 30px 50px -28px rgba(184,155,110,.45);
+  }
+  .contact-card:hover::after{opacity:1}
+  .contact-card .icon{
+    width:54px;height:54px;border-radius:50%;
+    background:var(--bg-2);display:flex;align-items:center;justify-content:center;
+    color:var(--gold-2);flex-shrink:0;transition:all .55s var(--ease);
+    position:relative;z-index:1;
+  }
+  .contact-card:hover .icon{background:var(--ink);color:var(--gold)}
+  .contact-card .label{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-2);display:block;margin-bottom:4px;font-weight:500}
+  .contact-card .value{font-family:'Playfair Display',serif;font-size:21px;color:var(--ink)}
+
+  .map{
+    border-radius:3px;overflow:hidden;border:1px solid var(--line);
+    min-height:440px;box-shadow:var(--shadow-lg);
+    position:relative;
+  }
+  .map iframe{width:100%;height:100%;min-height:440px;border:0;filter:grayscale(.45) contrast(.95) brightness(1.02)}
+
+  @media(max-width:900px){.contact-grid{grid-template-columns:1fr}}
+
+  /* ================= FOOTER ================= */
+  footer{background:var(--ink);color:var(--bg);padding:90px 0 32px;position:relative;overflow:hidden}
+  footer::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(60% 100% at 80% 0%, rgba(184,155,110,.12), transparent 60%);
+    pointer-events:none;
+  }
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:50px;margin-bottom:60px;position:relative}
+  footer .brand-text .b1{color:var(--bg)}
+  footer .brand-text .b2{color:var(--gold)}
+  .foot-tag{margin-top:22px;font-family:'Cormorant Garamond',serif;font-size:19px;color:rgba(244,241,236,.7);max-width:360px}
+  .foot-col h4{font-family:'Playfair Display',serif;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;font-weight:500}
+  .foot-col a, .foot-col button{display:block;font-size:14px;color:rgba(244,241,236,.72);padding:7px 0;transition:color .3s, transform .35s;cursor:pointer;text-align:left;font-family:inherit}
+  .foot-col a:hover, .foot-col button:hover{color:var(--gold);transform:translateX(4px)}
+  .foot-bottom{
+    border-top:1px solid rgba(244,241,236,.1);padding-top:26px;
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+    font-size:12px;color:rgba(244,241,236,.5);letter-spacing:.06em;
+  }
+  @media(max-width:760px){.foot-grid{grid-template-columns:1fr;gap:36px}}
+
+  /* ================= MODAL ================= */
+  .modal-backdrop{
+    position:fixed;inset:0;background:rgba(15,14,10,.7);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:120;
+    display:flex;align-items:center;justify-content:center;padding:20px;
+    opacity:0;pointer-events:none;transition:opacity .4s var(--ease);
+  }
+  .modal-backdrop.open{opacity:1;pointer-events:auto}
+  .modal{
+    background:var(--paper);max-width:680px;width:100%;
+    max-height:85vh;overflow-y:auto;
+    border-radius:4px;padding:54px;position:relative;
+    transform:translateY(24px) scale(.97);transition:transform .5s var(--ease);
+    box-shadow:var(--shadow-lg);
+  }
+  .modal-backdrop.open .modal{transform:translateY(0) scale(1)}
+  .modal-close{
+    position:absolute;top:18px;right:18px;
+    width:44px;height:44px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:transparent;color:var(--ink);transition:all .4s var(--ease);
+  }
+  .modal-close:hover{background:var(--ink);color:var(--bg);transform:rotate(90deg)}
+  .modal h3{font-size:34px;margin-bottom:8px}
+  .modal .eyebrow{margin-bottom:20px}
+  .modal p{margin-bottom:14px;color:var(--muted);font-size:15px}
+  .modal h4{font-family:'Playfair Display',serif;font-size:19px;margin:24px 0 8px;color:var(--ink)}
+  .modal ul{padding-left:22px;color:var(--muted);font-size:15px}
+  .modal ul li{margin-bottom:6px}
+
+  /* ================= COOKIE ================= */
+  .cookie{
+    position:fixed;left:20px;right:20px;bottom:20px;z-index:90;
+    max-width:540px;margin:0 auto;
+    background:var(--paper);border:1px solid var(--line-2);
+    padding:22px 26px;border-radius:3px;
+    box-shadow:var(--shadow-lg);
+    display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+    transform:translateY(160%);transition:transform .6s var(--ease);
+  }
+  .cookie.show{transform:translateY(0)}
+  .cookie p{font-size:13px;color:var(--ink-2);flex:1;min-width:200px}
+  .cookie p a{color:var(--gold-2);text-decoration:underline;cursor:pointer}
+  .cookie .btn{padding:12px 22px;font-size:11px}
+
+  /* ================= TO TOP ================= */
+  .totop{
+    position:fixed;bottom:26px;right:26px;z-index:80;
+    width:56px;height:56px;border-radius:50%;
+    background:var(--ink);color:var(--bg);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 18px 36px -10px rgba(21,20,15,.5);
+    opacity:0;pointer-events:none;transform:translateY(14px) scale(.9);
+    transition:all .5s var(--ease);
+  }
+  .totop.show{opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
+  .totop:hover{background:var(--gold-2);transform:translateY(-5px) scale(1.05)}
+  .totop svg.arrow{position:relative;z-index:2;transition:transform .4s var(--ease)}
+  .totop:hover svg.arrow{transform:translateY(-3px)}
+  .totop svg.ring{position:absolute;inset:0;transform:rotate(-90deg);z-index:1}
+  .totop svg.ring circle{fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;transition:stroke-dashoffset .15s linear}
+
+  /* ================= REVEAL ================= */
+  .reveal{opacity:0;transform:translateY(36px);transition:opacity 1s var(--ease), transform 1s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal-d1{transition-delay:.12s}
+  .reveal-d2{transition-delay:.24s}
+  .reveal-d3{transition-delay:.36s}
+  .reveal-d4{transition-delay:.48s}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important}
+  }
+
+  /* ================= WORKS ================= */
+  .works{background:linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 100%);position:relative;overflow:hidden}
+  .works-grid{
+    display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:120px;
+    gap:22px;
+  }
+  .work{
+    position:relative;overflow:hidden;border-radius:3px;
+    cursor:pointer;background:var(--bg-2);
+    box-shadow:var(--shadow-md);
+    transition:transform .7s var(--ease), box-shadow .7s var(--ease);
+  }
+  .work img{
+    width:100%;height:100%;object-fit:cover;
+    transition:transform 1.4s var(--ease), filter .6s var(--ease);
+  }
+  .work::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg, transparent 50%, rgba(21,20,15,.55));
+    opacity:.6;transition:opacity .55s var(--ease);
+  }
+  .work-frame{
+    position:absolute;inset:14px;border:1px solid rgba(255,255,255,.0);
+    transition:border-color .55s var(--ease);pointer-events:none;z-index:2;
+  }
+  .work-cap{
+    position:absolute;left:24px;bottom:22px;right:24px;z-index:3;
+    color:var(--bg);transform:translateY(8px);opacity:0;
+    transition:transform .55s var(--ease), opacity .55s var(--ease);
+  }
+  .work-cap .num{
+    font-size:10px;letter-spacing:.32em;color:var(--gold);
+    text-transform:uppercase;font-weight:500;
+  }
+  .work-cap .ttl{
+    font-family:'Playfair Display',serif;font-style:italic;font-size:22px;
+    margin-top:4px;
+  }
+  .work-zoom{
+    position:absolute;top:18px;right:18px;z-index:3;
+    width:42px;height:42px;border-radius:50%;
+    background:rgba(251,249,245,.92);color:var(--ink);
+    display:flex;align-items:center;justify-content:center;
+    transform:scale(.6);opacity:0;
+    transition:transform .5s var(--ease), opacity .5s var(--ease);
+  }
+  .work:hover{transform:translateY(-6px);box-shadow:0 40px 70px -30px rgba(21,20,15,.5)}
+  .work:hover img{transform:scale(1.06)}
+  .work:hover::after{opacity:1}
+  .work:hover .work-frame{border-color:rgba(255,255,255,.4)}
+  .work:hover .work-cap{transform:translateY(0);opacity:1}
+  .work:hover .work-zoom{transform:scale(1);opacity:1}
+
+  .works-grid .w1{grid-column:1 / span 7;grid-row:span 4}
+  .works-grid .w2{grid-column:8 / span 5;grid-row:span 4}
+  .works-grid .w3{grid-column:1 / span 5;grid-row:span 4}
+  .works-grid .w4{grid-column:6 / span 7;grid-row:span 4}
+  @media(max-width:760px){
+    .works-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:200px;gap:14px}
+    .works-grid .w1,.works-grid .w2,.works-grid .w3,.works-grid .w4{grid-column:auto;grid-row:span 1}
+    .works-grid .w1{grid-column:1 / -1;grid-row:span 2}
+  }
+
+  /* ================= LIGHTBOX ================= */
+  .lightbox{
+    position:fixed;inset:0;background:rgba(15,14,10,.92);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:130;
+    display:flex;align-items:center;justify-content:center;padding:28px;
+    opacity:0;pointer-events:none;transition:opacity .4s var(--ease);
+  }
+  .lightbox.open{opacity:1;pointer-events:auto}
+  .lightbox-img{
+    max-width:min(92vw,1100px);max-height:88vh;
+    border-radius:3px;box-shadow:var(--shadow-lg);
+    object-fit:contain;
+    transform:scale(.96);transition:transform .5s var(--ease);
+  }
+  .lightbox.open .lightbox-img{transform:scale(1)}
+  .lb-btn{
+    position:absolute;width:54px;height:54px;border-radius:50%;
+    background:rgba(251,249,245,.12);color:var(--bg);
+    display:flex;align-items:center;justify-content:center;
+    transition:background .35s, transform .35s var(--ease);
+    border:1px solid rgba(251,249,245,.2);
+  }
+  .lb-btn:hover{background:var(--gold);color:#fff;border-color:var(--gold)}
+  .lb-close{top:24px;right:24px}
+  .lb-prev{left:28px;top:50%;transform:translateY(-50%)}
+  .lb-next{right:28px;top:50%;transform:translateY(-50%)}
+  .lb-prev:hover{transform:translateY(-50%) translateX(-4px)}
+  .lb-next:hover{transform:translateY(-50%) translateX(4px)}
+  .lb-counter{
+    position:absolute;bottom:30px;left:50%;transform:translateX(-50%);
+    font-family:'Playfair Display',serif;font-style:italic;font-size:14px;
+    color:rgba(251,249,245,.7);letter-spacing:.2em;
+  }
+</style>
+</head>
+<body>
+
+<!-- animated background -->
+<div class="bg-fx" aria-hidden="true"></div>
+<div class="bg-orbs" aria-hidden="true"><span class="o1"></span><span class="o2"></span><span class="o3"></span></div>
+<div class="bg-grain" aria-hidden="true"></div>
+
+<!-- ===== NAV ===== -->
+<header class="nav" id="nav" data-testid="main-nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand" data-testid="brand-link">
+      <span class="brand-logo-wrap"><img class="brand-logo" src="https://i.ibb.co/5Xhk6GKW/612170690-17957141436047918-3940931331109451431-n.jpg" alt="Aura Nord Beauty" /></span>
+      <span class="brand-text">
+        <span class="b1">Aura Nord</span>
+        <span class="b2">Beauty</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Hovedmeny">
+      <a href="#about" data-testid="nav-about">Om meg</a>
+      <a href="#works" data-testid="nav-works">Arbeider</a>
+      <a href="#services" data-testid="nav-services">Tjenester</a>
+      <a href="#contact" data-testid="nav-contact">Kontakt</a>
+    </nav>
+    <a class="btn btn-ghost" href="#contact" data-testid="nav-cta"><span class="label">Bestill time</span></a>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="top" data-testid="hero">
+  <div class="hero-marquee" aria-hidden="true">
+    <span>Aura Nord — Karina Vaitekunas — Premium negledesign — Norheimsund — Aura Nord — Karina Vaitekunas — Premium negledesign — Norheimsund —</span>
+  </div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Premium Negledesign — Norheimsund</span>
+      <h1 aria-label="Skjønnhet i hver detalj">
+        <span class="word w1"><span>Skjønnhet</span></span>
+        <span class="word w2"><span>i&nbsp;hver</span></span>
+        <span class="word w3"><span><em>detalj</em>.</span></span>
+      </h1>
+      <p class="lede">Aura Nord Beauty er en eksklusiv salong for manikyr og pedikyr, drevet av <strong style="color:var(--ink);font-weight:500">Karina Vaitekunas</strong> — der presisjon, ren estetikk og varm omsorg møtes i hver eneste behandling.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contact" data-testid="hero-cta">
+          <span class="label">Bestill time</span>
+          <svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#services" data-testid="hero-services"><span class="label">Se tjenester</span></a>
+      </div>
+
+      <div class="hero-meta">
+        <div><span class="k">Sted</span><span class="v">Grova 35, Norheimsund</span></div>
+        <div><span class="k">Mester</span><span class="v">Karina Vaitekunas</span></div>
+        <div><span class="k">Stil</span><span class="v">Ren · Tidløs · Detaljert</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual" data-parallax="0.08">
+      <img src="https://i.ibb.co/k2Y98Knc/Screenshot-1.png" alt="Karina Vaitekunas — Aura Nord Beauty" id="heroImg" />
+      <div class="hero-frame"></div>
+      <div class="hero-badge"><span class="dot"></span> Tar imot bestillinger</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="about" id="about" data-testid="about">
+  <span class="decor-num" data-parallax="0.18">01</span>
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-img reveal" data-parallax="0.06">
+        <div class="about-stamp" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <defs><path id="circle" d="M 60,60 m -44,0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" /></defs>
+            <text fill="rgba(184,155,110,.9)" font-family="Manrope" font-size="9" letter-spacing="3">
+              <textPath href="#circle">AURA NORD BEAUTY · KARINA VAITEKUNAS · </textPath>
+            </text>
+          </svg>
+          <span class="center">Est.<br/>Norheimsund</span>
+        </div>
+        <img src="https://i.ibb.co/k2Y98Knc/Screenshot-1.png" alt="Karina Vaitekunas — neglekunstner" />
+      </div>
+      <div class="about-text reveal reveal-d1">
+        <span class="eyebrow">Om meg</span>
+        <h2 style="margin:18px 0 30px">Hender som forteller en <em>historie</em>.</h2>
+        <p>Jeg er <strong style="color:var(--ink);font-weight:500">Karina Vaitekunas</strong> — neglekunstner med en lidenskap for det rene og raffinerte. I Aura Nord Beauty kombinerer jeg klassisk håndverk med moderne teknikker, der hver linje, hver overflate og hver farge er nøye gjennomtenkt.</p>
+        <p>Jeg jobber kun med kvalitetsmaterialer og holder en kompromissløs hygienestandard. Hos meg får du ikke bare velpleide negler — du får en stille, vakker pause i en travel hverdag.</p>
+        <div class="signature">
+          <span class="line"></span>
+          <div>
+            <div class="name">Karina Vaitekunas</div>
+            <div class="role">Grunnlegger · Mester</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WORKS ===== -->
+<section class="works" id="works" data-testid="works">
+  <span class="decor-num" data-parallax="0.16">02</span>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Arbeider</span>
+      <h2>En liten samling av <em>håndverket</em>.</h2>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:21px;color:var(--muted);max-width:580px">Hver detalj — fra forberedelse til ferdig design — utføres med ro, presisjon og oppmerksomhet. Trykk på et bilde for å se det i full størrelse.</p>
+    </div>
+
+    <div class="works-grid">
+      <button class="work w1 reveal" data-img="https://i.ibb.co/S7NZJmkw/Save-Clip-App-417433247-17874427986047918-124409285783566896-n.jpg" data-testid="work-1">
+        <img src="https://i.ibb.co/S7NZJmkw/Save-Clip-App-417433247-17874427986047918-124409285783566896-n.jpg" alt="Arbeid 01 — Aura Nord Beauty" loading="lazy" />
+        <span class="work-frame"></span>
+        <span class="work-zoom"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg></span>
+        <span class="work-cap"><span class="num">№ 01</span><span class="ttl">Signatur · Naturlig glans</span></span>
+      </button>
+      <button class="work w2 reveal reveal-d1" data-img="https://i.ibb.co/MyJPsv9W/Save-Clip-App-612364746-17957142897047918-8722480382525030086-n.jpg" data-testid="work-2">
+        <img src="https://i.ibb.co/MyJPsv9W/Save-Clip-App-612364746-17957142897047918-8722480382525030086-n.jpg" alt="Arbeid 02 — Aura Nord Beauty" loading="lazy" />
+        <span class="work-frame"></span>
+        <span class="work-zoom"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg></span>
+        <span class="work-cap"><span class="num">№ 02</span><span class="ttl">Detalj · Mykt design</span></span>
+      </button>
+      <button class="work w3 reveal reveal-d2" data-img="https://i.ibb.co/XxxkykRH/Save-Clip-App-631457349-17960496582047918-1279743652441937937-n.jpg" data-testid="work-3">
+        <img src="https://i.ibb.co/XxxkykRH/Save-Clip-App-631457349-17960496582047918-1279743652441937937-n.jpg" alt="Arbeid 03 — Aura Nord Beauty" loading="lazy" />
+        <span class="work-frame"></span>
+        <span class="work-zoom"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg></span>
+        <span class="work-cap"><span class="num">№ 03</span><span class="ttl">French · Klassisk linje</span></span>
+      </button>
+      <button class="work w4 reveal reveal-d3" data-img="https://i.ibb.co/8nj2556d/Save-Clip-App-475456915-17918432718047918-9045886108960432182-n.jpg" data-testid="work-4">
+        <img src="https://i.ibb.co/8nj2556d/Save-Clip-App-475456915-17918432718047918-9045886108960432182-n.jpg" alt="Arbeid 04 — Aura Nord Beauty" loading="lazy" />
+        <span class="work-frame"></span>
+        <span class="work-zoom"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg></span>
+        <span class="work-cap"><span class="num">№ 04</span><span class="ttl">Ombre · Varme nyanser</span></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="services" id="services" data-testid="services">
+  <span class="decor-num" data-parallax="0.16">03</span>
+  <div class="wrap" style="position:relative">
+    <div class="section-head reveal">
+      <span class="eyebrow">Tjenester &amp; priser</span>
+      <h2>Hver behandling — en liten <em>seremoni</em>.</h2>
+    </div>
+
+    <div class="svc-tabs reveal reveal-d1" role="tablist">
+      <button class="svc-tab active" data-tab="gel" data-testid="tab-gel">Gelenegler</button>
+      <button class="svc-tab" data-tab="classic" data-testid="tab-classic">Klassisk manikyr</button>
+    </div>
+
+    <div class="svc-panels reveal reveal-d2">
+      <div class="svc-panel active" data-panel="gel">
+        <div class="svc-row" data-testid="svc-gel-new-short">
+          <div><div class="name">Gelenegler — nytt sett</div><div class="svc-note">Korte naturlige negler (uten forlengelse)</div></div>
+          <span class="dots"></span><span class="price">830 kr</span>
+        </div>
+        <div class="svc-row" data-testid="svc-gel-new-long">
+          <div><div class="name">Gelenegler — nytt sett</div><div class="svc-note">Lange negler / med forlengelse</div></div>
+          <span class="dots"></span><span class="price">950 kr</span>
+        </div>
+        <div class="svc-row" data-testid="svc-gel-refill-short">
+          <div><div class="name">Etterfyll — korte negler</div><div class="svc-note">Vedlikehold av eksisterende sett</div></div>
+          <span class="dots"></span><span class="price">800 kr</span>
+        </div>
+        <div class="svc-row" data-testid="svc-gel-refill-long">
+          <div><div class="name">Etterfyll — lange negler</div><div class="svc-note">Vedlikehold av lange negler</div></div>
+          <span class="dots"></span><span class="price">850 kr</span>
+        </div>
+        <div class="svc-row" data-testid="svc-gel-removal">
+          <div><div class="name">Fjerning av gel</div><div class="svc-note">Skånsom fjerning av gelelakk</div></div>
+          <span class="dots"></span><span class="price">350 kr</span>
+        </div>
+        <div class="svc-row" data-testid="svc-repair">
+          <div><div class="name">Reparasjon av negl</div><div class="svc-note">Per negl</div></div>
+          <span class="dots"></span><span class="price">100 kr</span>
+        </div>
+        <div class="svc-row" data-testid="svc-design">
+          <div><div class="name">Design / French / Ombre</div><div class="svc-note">Individuelt design</div></div>
+          <span class="dots"></span><span class="price">fra 100 kr</span>
+        </div>
+
+        <div class="included">
+          <h3>Inkludert i prisen</h3>
+          <ul>
+            <li>Manikyr</li>
+            <li>Forberedelse av neglene</li>
+            <li>Forsterkning og utjevning med gel</li>
+            <li>Farge</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="svc-panel" data-panel="classic">
+        <div class="svc-row" data-testid="svc-classic-her">
+          <div><div class="name">Klassisk manikyr — for henne</div><div class="svc-note">Uten lakk</div></div>
+          <span class="dots"></span><span class="price">450 kr</span>
+        </div>
+        <div class="svc-row" data-testid="svc-classic-him">
+          <div><div class="name">Klassisk manikyr — for ham</div><div class="svc-note">Uten lakk</div></div>
+          <span class="dots"></span><span class="price">500 kr</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="contact" id="contact" data-testid="contact">
+  <span class="decor-num" data-parallax="0.16">04</span>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Kontakt</span>
+      <h2>La oss <em>møtes</em>.</h2>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:21px;color:var(--muted)">Bestill time direkte via Instagram eller telefon. Karina svarer så raskt hun kan.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-cards">
+        <a class="contact-card reveal" href="https://www.instagram.com/auranord.beauty/" target="_blank" rel="noopener" data-testid="contact-instagram">
+          <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span>
+          <div><span class="label">Instagram</span><span class="value">@auranord.beauty</span></div>
+        </a>
+        <a class="contact-card reveal reveal-d1" href="tel:+4793988573" data-testid="contact-phone">
+          <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92Z"/></svg></span>
+          <div><span class="label">Telefon</span><span class="value">93 98 85 73</span></div>
+        </a>
+        <a class="contact-card reveal reveal-d2" href="/cdn-cgi/l/email-protection#751e14071c1b14031a071a1b1414351218141c195b161a18" data-testid="contact-email">
+          <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+          <div><span class="label">E-post</span><span class="value"><span class="__cf_email__" data-cfemail="b9d2d8cbd0d7d8cfd6cbd6d7d8d8f9ded4d8d0d597dad6d4">[email&#160;protected]</span></span></div>
+        </a>
+        <a class="contact-card reveal reveal-d3" href="https://www.google.com/maps/search/?api=1&query=Grova+35,+Norheimsund" target="_blank" rel="noopener" data-testid="contact-address">
+          <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <div><span class="label">Adresse</span><span class="value">Grova 35, Norheimsund</span></div>
+        </a>
+      </div>
+
+      <div class="map reveal reveal-d2" data-testid="map">
+        <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=Grova%2035%2C%20Norheimsund&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          title="Aura Nord Beauty — Grova 35, Norheimsund"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer data-testid="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand">
+          <span class="brand-logo-wrap"><img class="brand-logo" src="https://i.ibb.co/5Xhk6GKW/612170690-17957141436047918-3940931331109451431-n.jpg" alt="Aura Nord Beauty" /></span>
+          <span class="brand-text">
+            <span class="b1">Aura Nord</span>
+            <span class="b2">Beauty</span>
+          </span>
+        </div>
+        <p class="foot-tag">Eksklusiv neglepleie i Norheimsund — av Karina Vaitekunas. Der ro, presisjon og skjønnhet møtes.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Navigasjon</h4>
+        <a href="#about">Om meg</a>
+        <a href="#works">Arbeider</a>
+        <a href="#services">Tjenester</a>
+        <a href="#contact">Kontakt</a>
+      </div>
+      <div class="foot-col">
+        <h4>Juridisk</h4>
+        <button type="button" data-modal="terms" data-testid="footer-terms">Brukervilkår</button>
+        <button type="button" data-modal="cookies" data-testid="footer-cookies">Informasjonskapsler</button>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> Aura Nord Beauty · Karina Vaitekunas. Alle rettigheter forbeholdt.</span>
+      <span>Grova 35, Norheimsund · 93 98 85 73</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== MODALS ===== -->
+<div class="modal-backdrop" id="modal-terms" data-testid="modal-terms">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="terms-title">
+    <button class="modal-close" data-close aria-label="Lukk" data-testid="close-terms">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <span class="eyebrow">Juridisk</span>
+    <h3 id="terms-title">Brukervilkår</h3>
+    <p style="margin-top:14px"><strong>Aura Nord Beauty</strong> — drevet av Karina Vaitekunas — er en informasjonsside for salongens tjenester. Nettstedet er rent informativt og benytter ingen kontaktskjemaer.</p>
+    <h4>Personvern</h4>
+    <p>Dette nettstedet samler <strong>ikke inn</strong> personopplysninger. Vi har ingen registreringsskjemaer, ingen brukerkontoer og ingen overføring av data til servere. Når du klikker på telefon, e-post eller Instagram, åpnes din egen enhet i ekstern app — vi mottar ingen informasjon.</p>
+    <h4>Bestilling av time</h4>
+    <p>All kommunikasjon og timebestilling skjer direkte via telefon, SMS, e-post eller Instagram-meldinger. Aura Nord Beauty behandler kun den informasjonen du selv velger å sende, og kun for å organisere avtalen.</p>
+    <h4>Ansvar</h4>
+    <p>Innholdet på siden er ment som veiledende. Endelige priser og tilgjengelighet bekreftes ved bestilling.</p>
+    <h4>Kontakt</h4>
+    <p>Har du spørsmål til vilkårene? Ta kontakt: <a href="/cdn-cgi/l/email-protection#e58e84978c8b84938a978a8b8484a58288848c89cb868a88" style="color:var(--gold-2)"><span class="__cf_email__" data-cfemail="81eae0f3e8efe0f7eef3eeefe0e0c1e6ece0e8edafe2eeec">[email&#160;protected]</span></a></p>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal-cookies" data-testid="modal-cookies">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cookies-title">
+    <button class="modal-close" data-close aria-label="Lukk" data-testid="close-cookies">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <span class="eyebrow">Juridisk</span>
+    <h3 id="cookies-title">Informasjonskapsler</h3>
+    <p style="margin-top:14px">For å gi deg en best mulig opplevelse benytter dette nettstedet et minimum av informasjonskapsler (cookies).</p>
+    <h4>Hva vi bruker</h4>
+    <ul>
+      <li><strong>Tekniske cookies</strong> — nødvendige for at siden skal fungere riktig.</li>
+      <li><strong>Innstillingscookies</strong> — husker valg, som lukket cookie-melding.</li>
+      <li><strong>Innebygd kart</strong> — Google Maps kan sette egne cookies når kartet vises.</li>
+    </ul>
+    <h4>Hva vi <em>ikke</em> gjør</h4>
+    <p>Vi bruker <strong>ingen</strong> sporing for markedsføring, ingen analysecookies fra tredjepart, og vi deler ikke data med annonsenettverk.</p>
+    <h4>Ditt valg</h4>
+    <p>Du kan når som helst slette cookies via nettleserens innstillinger. Dette påvirker ikke salongens tjenester.</p>
+  </div>
+</div>
+
+<!-- ===== COOKIE BANNER ===== -->
+<div class="cookie" id="cookieBanner" data-testid="cookie-banner">
+  <p>Vi bruker et minimum av informasjonskapsler for at siden skal fungere. <a data-modal="cookies" data-testid="cookie-link">Les mer</a></p>
+  <button class="btn btn-gold" id="cookieAccept" data-testid="cookie-accept"><span class="label">Greit</span></button>
+</div>
+
+<!-- ===== LIGHTBOX ===== -->
+<div class="lightbox" id="lightbox" data-testid="lightbox" aria-hidden="true">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Lukk" data-testid="lb-close">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+  </button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Forrige" data-testid="lb-prev">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg>
+  </button>
+  <img class="lightbox-img" id="lbImg" src="" alt="" />
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Neste" data-testid="lb-next">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+  </button>
+  <span class="lb-counter" id="lbCounter">01 / 04</span>
+</div>
+
+<!-- ===== TO TOP with progress ring ===== -->
+<button class="totop" id="toTop" aria-label="Til toppen" data-testid="to-top">
+  <svg class="ring" viewBox="0 0 56 56" width="56" height="56">
+    <circle cx="28" cy="28" r="25" id="ringCircle" />
+  </svg>
+  <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ===== nav + totop + progress ring =====
+  const nav = document.getElementById('nav');
+  const toTop = document.getElementById('toTop');
+  const ringCircle = document.getElementById('ringCircle');
+  const C = 2 * Math.PI * 25;
+  ringCircle.setAttribute('stroke-dasharray', C.toFixed(2));
+  ringCircle.setAttribute('stroke-dashoffset', C.toFixed(2));
+
+  const parallaxEls = document.querySelectorAll('[data-parallax]');
+  const heroImg = document.getElementById('heroImg');
+
+  let ticking = false;
+  function onScroll(){
+    const y = window.scrollY;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = Math.min(1, Math.max(0, y / max));
+
+    nav.classList.toggle('scrolled', y > 30);
+    toTop.classList.toggle('show', y > 600);
+    ringCircle.setAttribute('stroke-dashoffset', (C * (1 - progress)).toFixed(2));
+
+    // parallax
+    parallaxEls.forEach(el=>{
+      const speed = parseFloat(el.dataset.parallax) || 0.1;
+      const rect = el.getBoundingClientRect();
+      const center = rect.top + rect.height/2 - window.innerHeight/2;
+      el.style.transform = 'translate3d(0,'+(-center*speed).toFixed(2)+'px,0)';
+    });
+
+    // hero image subtle zoom on scroll
+    if(heroImg){
+      const heroProg = Math.min(1, y/600);
+      heroImg.style.transform = 'scale('+(1 + heroProg*0.06).toFixed(3)+')';
+    }
+    ticking = false;
+  }
+  window.addEventListener('scroll', ()=>{
+    if(!ticking){ requestAnimationFrame(onScroll); ticking = true; }
+  }, {passive:true});
+  onScroll();
+
+  // ===== smooth scroll =====
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click', e=>{
+      const id = a.getAttribute('href');
+      if(id.length > 1){
+        const el = document.querySelector(id);
+        if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+      }
+    });
+  });
+
+  // to top
+  toTop.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+
+  // ===== reveal observer =====
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, {threshold:.14, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // ===== service tabs =====
+  const tabs = document.querySelectorAll('.svc-tab');
+  const panels = document.querySelectorAll('.svc-panel');
+  tabs.forEach(t => t.addEventListener('click', ()=>{
+    tabs.forEach(x=>x.classList.remove('active'));
+    panels.forEach(p=>p.classList.remove('active'));
+    t.classList.add('active');
+    document.querySelector('[data-panel="'+t.dataset.tab+'"]').classList.add('active');
+  }));
+
+  // ===== modals =====
+  const openModal = (key) => {
+    const m = document.getElementById('modal-'+key);
+    if(!m) return;
+    m.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  };
+  const closeModal = (m) => { m.classList.remove('open'); document.body.style.overflow = ''; };
+  document.querySelectorAll('[data-modal]').forEach(b=>{
+    b.addEventListener('click', e=>{ e.preventDefault(); openModal(b.dataset.modal); });
+  });
+  document.querySelectorAll('.modal-backdrop').forEach(bd=>{
+    bd.addEventListener('click', e=>{ if(e.target === bd) closeModal(bd); });
+    bd.querySelectorAll('[data-close]').forEach(c=> c.addEventListener('click', ()=> closeModal(bd)));
+  });
+  document.addEventListener('keydown', e=>{
+    if(e.key === 'Escape') document.querySelectorAll('.modal-backdrop.open').forEach(closeModal);
+  });
+
+  // ===== cookie banner =====
+  const banner = document.getElementById('cookieBanner');
+  const accept = document.getElementById('cookieAccept');
+  const KEY = 'auranord_cookie_ok';
+  if(!localStorage.getItem(KEY)) setTimeout(()=> banner.classList.add('show'), 1100);
+  accept.addEventListener('click', ()=>{ localStorage.setItem(KEY, '1'); banner.classList.remove('show'); });
+
+  // ===== lightbox =====
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbCounter = document.getElementById('lbCounter');
+  const works = Array.from(document.querySelectorAll('.work'));
+  let lbIdx = 0;
+  const showLb = (i) => {
+    lbIdx = (i + works.length) % works.length;
+    lbImg.src = works[lbIdx].dataset.img;
+    lbCounter.textContent = String(lbIdx+1).padStart(2,'0') + ' / ' + String(works.length).padStart(2,'0');
+  };
+  const openLb = (i) => { showLb(i); lb.classList.add('open'); document.body.style.overflow='hidden'; };
+  const closeLb = () => { lb.classList.remove('open'); document.body.style.overflow=''; };
+  works.forEach((w, i) => w.addEventListener('click', ()=> openLb(i)));
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  document.getElementById('lbPrev').addEventListener('click', e => { e.stopPropagation(); showLb(lbIdx-1); });
+  document.getElementById('lbNext').addEventListener('click', e => { e.stopPropagation(); showLb(lbIdx+1); });
+  lb.addEventListener('click', e => { if(e.target === lb) closeLb(); });
+  document.addEventListener('keydown', e => {
+    if(!lb.classList.contains('open')) return;
+    if(e.key === 'Escape') closeLb();
+    if(e.key === 'ArrowLeft') showLb(lbIdx-1);
+    if(e.key === 'ArrowRight') showLb(lbIdx+1);
+  });
+
+  // ===== magnetic buttons (subtle) =====
+  if(window.matchMedia('(pointer:fine)').matches){
+    document.querySelectorAll('.btn').forEach(btn=>{
+      btn.addEventListener('mousemove', (e)=>{
+        const r = btn.getBoundingClientRect();
+        const x = e.clientX - r.left - r.width/2;
+        const y = e.clientY - r.top - r.height/2;
+        btn.style.transform = 'translate('+(x*0.12).toFixed(1)+'px,'+(y*0.18).toFixed(1)+'px)';
+      });
+      btn.addEventListener('mouseleave', ()=>{ btn.style.transform = ''; });
+    });
+  }
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"7f7b0fd8732c4326aae4b9d58d5c514a","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
